@@ -1,0 +1,126 @@
+/* ---------- CSS Variables for theming ---------- */
+:root{
+  --bg:#fff0f5;
+  --text:#5a2d3b;
+  --heading:#d6336c;
+  --btn-bg:#ff6f91;
+  --btn-hover:#e04e73;
+  --star:#ffb6c1;
+  --bubble-bg:#ffb6c1;
+  --bubble-hover:#ff8fa3;
+  --card-bg:rgba(255,255,255,0.85);
+  --shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Dark mode overrides */
+[data-theme="dark"]{
+  --bg:#1e1e2e;
+  --text:#f5e0e8;
+  --heading:#ff8fab;
+  --btn-bg:#ff8fab;
+  --btn-hover:#ff6f91;
+  --star:#ff8fab;
+  --bubble-bg:#ff8fab;
+  --bubble-hover:#ff6f91;
+  --card-bg:rgba(30,30,46,0.9);
+  --shadow:0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{
+  font-family:'Comic Sans MS',cursive,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transition:background 0.5s ease, color 0.5s ease;
+  overflow-x:hidden;
+}
+
+/* ---------- Animated star background ---------- */
+.stars{
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events:none; z-index:0; overflow:hidden;
+}
+.star{
+  position:absolute; width:6px; height:6px;
+  background:var(--star); border-radius:50%;
+  animation:twinkle 3s infinite ease-in-out;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.25; transform:scale(1)}
+  50%{opacity:1; transform:scale(1.5)}
+}
+
+/* ---------- Dark‑mode toggle ---------- */
+.toggle-btn{
+  position:fixed; top:1rem; right:1rem; z-index:10;
+  width:44px; height:44px; border:none; border-radius:50%;
+  background:var(--card-bg); color:var(--heading);
+  font-size:1.4rem; cursor:pointer;
+  box-shadow:var(--shadow);
+  transition:transform .2s, background .3s;
+}
+.toggle-btn:hover{transform:scale(1.15)}
+
+/* ---------- Slider ---------- */
+.slider{
+  position:relative; z-index:1;
+  width:100%; max-width:720px;
+  height:100vh;
+  display:flex; flex-direction:column;
+}
+.slide{
+  display:none; flex-direction:column; align-items:center; justify-content:center;
+  padding:2rem; text-align:center; height:100%;
+  animation:fadeIn .6s ease;
+}
+.slide.active{display:flex}
+@keyframes fadeIn{from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:none}}
+
+/* ---------- Typography ---------- */
+h1{font-size:clamp(2rem,5vw,3rem); color:var(--heading); margin-bottom:1rem; text-shadow:2px 2px var(--star);}
+p{font-size:clamp(1rem,2.5vw,1.3rem); line-height:1.7; max-width:600px;}
+.emoji.big{font-size:clamp(3rem,8vw,5rem); margin-bottom:.5rem; animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ---------- Buttons ---------- */
+.btn{
+  margin-top:2rem; padding:.9rem 2.2rem; font-size:1.15rem;
+  border:none; border-radius:999px; background:var(--btn-bg); color:#fff;
+  cursor:pointer; box-shadow:var(--shadow);
+  transition:background .3s, transform .2s, box-shadow .3s;
+}
+.btn:hover{background:var(--btn-hover); transform:scale(1.05); box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.btn:active{transform:scale(.98)}
+
+/* ---------- Game Area ---------- */
+.game-area{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem;
+  margin-top:1.5rem; min-height:120px;
+}
+.bubble{
+  width:64px; height:64px; border-radius:50%;
+  background:var(--bubble-bg);
+  display:flex; align-items:center; justify-content:center;
+  font-size:2rem; cursor:pointer;
+  box-shadow:var(--shadow);
+  transition:transform .15s, background .15s, opacity .3s;
+}
+.bubble:hover{transform:scale(1.15); background:var(--bubble-hover)}
+.bubble.popped{opacity:0; pointer-events:none; transform:scale(0);}
+
+/* ---------- Game messages ---------- */
+.game-msg{margin-top:1rem; font-size:1.3rem; color:var(--heading); min-height:1.5em;}
+.restart-btn{display:none; margin-top:1.5rem;}
+.restart-btn.visible{display:inline-block}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width:480px){
+  .slide{padding:1.5rem}
+  .bubble{width:56px; height:56px; font-size:1.6rem}
+}
